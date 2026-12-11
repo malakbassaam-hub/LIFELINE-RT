@@ -21,8 +21,8 @@ Date: 2026-12-11
 - QNX live fault/recovery recorded from the target; `QNX VERIFIED` baseline remains.
 - Genuine Codelab transcript and replay clip are present.
 - Clip index, storyboard, narration draft, editing timeline, and production report are present.
-- Delivery package created: `dist/LIFELINE_RT_DELIVERY_20261211.zip`.
-- Package checksum: `dist/LIFELINE_RT_DELIVERY_20261211.sha256` (external to the zip).
+- Full delivery package: `dist/LIFELINE_RT_DELIVERY_20261211.zip`, external checksum `dist/LIFELINE_RT_DELIVERY_20261211.sha256`.
+- Lightweight judges package: `dist/LIFELINE_RT_JUDGES_20261211.zip`, external checksum `dist/LIFELINE_RT_JUDGES_20261211.sha256`.
 - Package token/key scan: `0` hits.
 
 ## Not Ready / Not Tested
@@ -38,19 +38,20 @@ Date: 2026-12-11
 
 ## Package Contents
 
+Both packages include the source, docs, evidence, screenshots, preview, and technical PDF.
+
 - `app/`: host app, Gemini transport, tests, UI
 - `qnx/`: QNX C layer and host mocks
 - `codelab/`: Codelab source and target runner
 - `scripts/`: verification and startup scripts
-- `docs/`: production docs and technical reports
+- `docs/`: technical docs, production docs, screenshots, and reports
 - `evidence/`: QNX, host, UI, and Codelab evidence
-- `clips/RAW/`: 28 raw MP4 clips plus `final_clip_record.json`
-- `clips/PREVIEW/v2/`: approved preview and checks
-- `reports/`: QNX screenshots and prior report artifacts
-- `coordination/`: handoff and integration status
+- `media/`: approved preview
 - `MANIFEST.sha256`: package file hashes
 
-The 342 MB continuous raw master is intentionally excluded from the delivery zip; the 28 individual clips are included.
+The full delivery archive additionally includes `clips/raw/` with the 28 individual raw MP4 clips and `final_clip_record.json`.
+
+The 342 MB continuous raw master is intentionally excluded from both packages.
 
 ## Owner Decisions
 
