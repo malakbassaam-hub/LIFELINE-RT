@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFELINE RT — Real-Time Resilient Intelligence</title>
+<meta name="description" content="LIFELINE RT is a synthetic crisis decision-support prototype: evidence in, accountable decisions out, a person approves, with a QNX real-time resilience layer.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/qnx.css"><link rel="stylesheet" href="/resilience.css">
+</head>
+<body>
+<svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-logo" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="25" fill="none" stroke="#43E5CA" stroke-opacity=".34" stroke-width="2"/>
+    <circle cx="32" cy="32" r="17" fill="none" stroke="#43E5CA" stroke-opacity=".2" stroke-width="1.6" stroke-dasharray="2 5"/>
+    <path d="M12 34h9l4-10 7 20 5-14 3 4h12" fill="none" stroke="#F3F7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 22l12 10M47 24l-8 8M44 45l-10-8" stroke="#60A5FA" stroke-opacity=".55" stroke-width="1.5"/>
+    <circle cx="18" cy="22" r="2.6" fill="#60A5FA"/><circle cx="47" cy="24" r="2.6" fill="#B69BFF"/><circle cx="44" cy="45" r="2.6" fill="#43E5CA"/>
+  </symbol>
+  <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+  <symbol id="i-intel" viewBox="0 0 24 24"><path d="M3 13h4l2-6 3 10 2.5-7 1.5 3h5"/><circle cx="18" cy="6" r="2"/><circle cx="5" cy="18" r="2"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="7" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8 7.2l8 .3M7.2 8l3.7 8M16.8 9l-3.6 7"/></symbol>
+  <symbol id="i-plans" viewBox="0 0 24 24"><path d="M5 3.5h10l4 4V21H5Z"/><path d="M15 3.5V8h4M8 12h7M8 16h5"/></symbol>
+  <symbol id="i-agents" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M8.5 12h.01M15.5 12h.01M9 16h6"/></symbol>
+  <symbol id="i-resilience" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6Z"/><path d="M7.5 12h2l1.2-3 2.6 6 1.4-3.5 1.3 1.5h1.5"/></symbol>
+  <symbol id="i-audit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/><path d="M4 5v4h4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5Z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21 20H3Z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+</svg>
+
+<div id="intro" class="intro" hidden>
+  <div class="intro-shell">
+    <div class="intro-copy">
+      <div class="intro-brand"><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg><span class="wordmark">LIFELINE RT</span><span class="brand-tag">Real-Time Resilient Intelligence</span></div>
+      <p class="eyebrow">Adaptive crisis intelligence</p>
+      <h1>When reality changes, so must the plan.</h1>
+      <p class="lede">A flood plan breaks when a bridge closes. LIFELINE turns field reports into evidence, re-checks every decision, prepares a repair, and leaves the call to a person.</p>
+      <div class="intro-actions"><button class="btn primary big" id="introgo">Watch the Demo</button><button class="btn ghost big" id="introskip">Explore LIFELINE</button></div>
+      <ul class="intro-points"><li><span class="point-dot ok"></span>Evidence in</li><li><span class="point-dot info"></span>Decisions out</li><li><span class="point-dot violet"></span>A person approves</li></ul>
+      <p class="fine">Synthetic data, fictional city. Decision support only; nothing is dispatched.</p>
+    </div>
+    <figure class="intro-visual">
+      <img src="/assets/hero-app.png" alt="LIFELINE RT command center showing the city map, active decisions and the decision network">
+      <figcaption>City map · evidence · decision network · human approval</figcaption>
+    </figure>
+  </div>
+</div>
+
+<a class="skip" href="#main">Skip to main content</a>
+<div class="top-stack">
+  <header class="app-header">
+    <div class="brand" aria-label="LIFELINE RT — Real-Time Resilient Intelligence">
+      <svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg>
+      <div class="brand-text"><span class="wordmark">LIFELINE RT</span><span class="tagline">Real-Time Resilient Intelligence</span></div>
+    </div>
+    <div id="scen" class="scen"></div>
+    <nav id="mainnav" class="mainnav" aria-label="Primary">
+      <button data-view="overview" aria-current="page"><svg aria-hidden="true"><use href="#i-overview"/></svg><span>Overview</span></button>
+      <button data-view="map"><svg aria-hidden="true"><use href="#i-map"/></svg><span>Live Map</span></button>
+      <button data-view="intel"><svg aria-hidden="true"><use href="#i-intel"/></svg><span>Intelligence</span></button>
+      <button data-view="network"><svg aria-hidden="true"><use href="#i-network"/></svg><span>Decision Network</span></button>
+      <button data-view="plans"><svg aria-hidden="true"><use href="#i-plans"/></svg><span>Response Plans</span></button>
+      <button data-view="agents"><svg aria-hidden="true"><use href="#i-agents"/></svg><span>AI Agents</span></button>
+      <button data-view="audit"><svg aria-hidden="true"><use href="#i-audit"/></svg><span>Audit &amp; History</span></button>
+      <button data-view="resilience"><svg aria-hidden="true"><use href="#i-resilience"/></svg><span>Resilience Center</span></button>
+    </nav>
+    <div id="pills" class="pills"></div>
+    <select id="viewselect" class="viewselect" aria-label="Go to view">
+      <option value="overview">Overview</option><option value="map">Live Map</option><option value="intel">Intelligence</option><option value="network">Decision Network</option><option value="plans">Response Plans</option><option value="agents">AI Agents</option><option value="audit">Audit &amp; History</option><option value="resilience">Resilience Center</option>
+    </select>
+  </header>
+  <div class="scenario-bar"><div id="stepper" class="stepper"></div></div>
+</div>
+<div class="status-strip"><div id="impact" aria-live="polite"></div><p class="banner-syn"><b>Synthetic data.</b> Decision-support prototype for a fictional city. It never dispatches anyone.</p></div>
+
+<main id="main" class="app-main">
+  <section id="view-overview" class="view" data-view="overview" aria-labelledby="ov-title">
+    <div class="view-head">
+      <div><p class="eyebrow">Command overview</p><h1 id="ov-title">Ardenmere flood response</h1><p id="ov-sub" class="view-sub"></p></div>
+      <div class="view-actions"><button id="ov-next" class="btn primary">Next action</button><button id="ov-map" class="btn ghost">Open live map</button></div>
+    </div>
+    <div id="kpis" class="kpis"></div>
+    <div class="overview-grid">
+      <section class="panel map-card">
+        <div class="panel-head"><div><h2>City picture</h2><p id="ov-map-status" class="tiny"></p></div><button id="ov-map2" class="btn tiny ghost">Live map <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        <div id="overview-map-slot" class="map-slot map-slot--preview"></div>
+        <p class="tiny map-note">Roads, zones, shelters, teams and routes are engine data. Buildings and trees are illustrative scenery.</p>
+      </section>
+      <aside class="overview-rail">
+        <section class="panel" id="ov-summary"></section>
+        <section class="panel brief-panel" id="brief"></section>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-map" class="view" data-view="map" hidden aria-labelledby="map-title">
+    <div class="view-head">
+      <div><p class="eyebrow">Live map</p><h1 id="map-title">City and mission playback</h1><p class="view-sub">The map is the engine state. Select a team, road, zone or shelter to trace what it touches.</p></div>
+      <div class="view-actions"><button id="map-overview" class="btn ghost">Back to overview</button></div>
+    </div>
+    <div id="rc-cross-map" class="rc-cross" hidden></div>
+    <div class="live-map-layout">
+      <div class="map-stage"><div id="live-map-slot" class="map-slot map-slot--live">
+        <div class="mapwrap" id="mapwrap"><div id="hbanner" class="hbanner" hidden></div>
+          <div id="mctl" class="mctl" role="toolbar" aria-label="Map controls"><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button><button id="zreset" aria-label="Reset view" title="Reset view">⟲ Reset</button><button id="zfull" aria-label="Fullscreen map" title="Fullscreen map">⛶</button>
+            <select id="zspeed" aria-label="Simulation speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+            <button id="zlite" aria-pressed="false" title="Lighter visuals for slower computers">Lite</button><button id="zmotion" aria-pressed="false" title="Reduce motion">Reduce motion</button><button id="zexit" hidden>✕ Exit focus</button></div>
+          <div id="ctx" class="ctx" hidden></div>
+          <svg id="map" viewBox="0 0 1044 800" role="group" aria-label="Isometric digital twin of the fictional city: roads, bridges, zones, shelters, teams and planned routes"></svg>
+          <div id="legend" class="legend"></div></div>
+      </div></div>
+      <aside class="map-side">
+        <section id="map-status-panel" class="panel compact-status"></section>
+        <div id="map-timeline-slot"><div id="timeline" class="timeline"></div></div>
+        <details class="panel ctl" id="controls"><summary><h2>Scenario controls</h2></summary><div id="ctlbody"></div></details>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-intel" class="view" data-view="intel" hidden aria-labelledby="intel-title">
+    <div class="view-head">
+      <div><p class="eyebrow">Intelligence</p><h1 id="intel-title">Reports, evidence and verification</h1><p class="view-sub">Filter the feed. Every claim links to the evidence the engine actually holds.</p></div>
+    </div>
+    <div class="intel-layout">
+      <section class="panel intel-feed-panel">
+        <div class="panel-head"><div><h2>Intelligence feed</h2><p id="intel-count" class="tiny"></p></div><button id="intel-controls" class="btn tiny ghost">Add a report</button></div>
+        <div id="intel-filters" class="filters" role="group" aria-label="Filter reports"></div>
+        <div id="feed" class="feed"></div>
+      </section>
+      <aside class="intel-side">
+        <section class="panel" id="intel-summary"></section>
+        <section class="panel" id="intel-verify"></section>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-network" class="view" data-view="network" hidden aria-labelledby="network-title">
+    <div class="view-head">
+      <div><p class="eyebrow">Decision network</p><h1 id="network-title">Every decision has a chain of evidence</h1><p class="view-sub">Reports feed evidence, evidence feeds decisions, decisions use teams, zones and shelters. Amber links carry the current change.</p></div>
+    </div>
+    <div id="rc-cross-network" class="rc-cross" hidden></div>
+    <div id="network-toolbar" class="network-toolbar"></div>
+    <section class="panel network-panel"><div id="network-body" class="network-body"></div></section>
+    <details class="panel network-changes" id="network-changes"><summary>What changed</summary><div id="network-changes-body"></div></details>
+  </section>
+
+  <section id="view-plans" class="view" data-view="plans" hidden aria-labelledby="plans-title">
+    <div class="view-head">
+      <div><p class="eyebrow">Response plans</p><h1 id="plans-title">Plan, comparison and human approval</h1><p id="plan-meta" class="view-sub"></p></div>
+      <div class="view-actions"><button id="plans-map" class="btn ghost">Open live map</button></div>
+    </div>
+    <div class="plans-layout">
+      <section class="panel plans-main">
+        <nav class="tabs" role="tablist" id="tabs" aria-label="Plan views"></nav>
+        <div id="tabbody" class="tabbody"></div>
+      </section>
+      <aside class="plans-side"><section class="card approve" id="approve"></section></aside>
+    </div>
+  </section>
+
+  <section id="view-agents" class="view" data-view="agents" hidden aria-labelledby="agents-title">
+    <div class="view-head">
+      <div><p class="eyebrow">AI agents</p><h1 id="agents-title">Agent pipeline and real model status</h1><p class="view-sub">Only the Collector may use a language model. Every other step is deterministic code; failures fall back visibly.</p></div>
+    </div>
+    <div class="agents-layout">
+      <aside class="agents-side"><section class="panel"><h2>Agent pipeline</h2><div id="agents-rail"></div></section><section class="panel" id="agents-status"></section></aside>
+      <section class="panel" id="agents-body"></section>
+    </div>
+  </section>
+
+  <section id="view-resilience" class="view" data-view="resilience" hidden aria-labelledby="res-title">
+    <div class="view-head">
+      <div><p class="eyebrow">Resilience center</p><h1 id="res-title">Autonomous recovery, shown as it happens</h1><p class="view-sub">Supervisor, bus and governor telemetry under QNX. Verification means the supervisor saw the restarted service become ready; it is never inferred from a restart alone.</p></div>
+      <div class="view-actions"><button id="rc-refresh" class="btn ghost">Refresh now</button></div>
+    </div>
+    <div id="rc-banner" class="rc-banner" role="status" aria-live="polite"></div>
+
+    <div class="rc-top">
+      <section class="panel rc-arch-panel">
+        <div class="panel-head"><div><p class="rc-kicker">Live QNX topology</p><h2>Supervised architecture</h2><p class="tiny">Solid = supervised process. Lines = IPC / readiness path.</p></div><span id="rc-arch-legend" class="rc-legend"></span></div>
+        <div class="rc-arch-stage">
+          <svg id="rc-arch" viewBox="0 0 760 390" role="img" aria-label="Supervisor supervising bus, governor, resource manager and decision engine; governor heartbeat and watchdog path; engine journal path">
+            <defs>
+              <marker id="rc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="currentColor"/></marker>
+            </defs>
+            <g class="rc-edges">
+              <path class="rc-edge" data-edge="sup-bus" d="M330 92V125H150V162" marker-end="url(#rc-arrow)"/>
+              <path class="rc-edge" data-edge="sup-gov" d="M365 92V162" marker-end="url(#rc-arrow)"/>
+              <path class="rc-edge" data-edge="sup-rm" d="M400 92V125H610V162" marker-end="url(#rc-arrow)"/>
+              <path class="rc-edge" data-edge="sup-engine" d="M365 92V220H380V262" marker-end="url(#rc-arrow)"/>
+              <path class="rc-edge rc-edge--hb" data-edge="gov-engine" d="M380 216V262" marker-end="url(#rc-arrow)"/>
+              <path class="rc-edge rc-edge--journal" data-edge="engine-bus" d="M330 300H150V216" marker-end="url(#rc-arrow)"/>
+              <path class="rc-edge rc-edge--watch" data-edge="gov-sup" d="M420 189H470V60H400" marker-end="url(#rc-arrow)"/>
+            </g>
+            <g class="rc-node" data-node="supervisor" transform="translate(285,36)">
+              <rect width="160" height="56" rx="12"/><circle class="rc-dot" cx="18" cy="18" r="5"/>
+              <text class="rc-name" x="32" y="23">supervisor</text><text class="rc-role" x="16" y="43">spawn · reap · verify</text>
+            </g>
+            <g class="rc-node" data-node="bus" transform="translate(80,162)">
+              <rect width="140" height="56" rx="12"/><circle class="rc-dot" cx="18" cy="18" r="5"/>
+              <text class="rc-name" x="32" y="23">bus</text><text class="rc-role" x="16" y="43">journal · priority 40</text>
+            </g>
+            <g class="rc-node" data-node="governor" transform="translate(310,162)">
+              <rect width="140" height="56" rx="12"/><circle class="rc-dot" cx="18" cy="18" r="5"/>
+              <text class="rc-name" x="32" y="23">governor</text><text class="rc-role" x="16" y="43">watchdog · priority 50</text>
+            </g>
+            <g class="rc-node" data-node="rm" transform="translate(540,162)">
+              <rect width="140" height="56" rx="12"/><circle class="rc-dot" cx="18" cy="18" r="5"/>
+              <text class="rc-name" x="32" y="23">resource mgr</text><text class="rc-role" x="16" y="43">/dev/lifeline/status</text>
+            </g>
+            <g class="rc-node rc-node--engine" data-node="engine" transform="translate(310,264)">
+              <rect width="140" height="56" rx="12"/><circle class="rc-dot" cx="18" cy="18" r="5"/>
+              <text class="rc-name" x="32" y="23">decision engine</text><text class="rc-role" x="16" y="43">Python · replay on start</text>
+            </g>
+            <text class="rc-edge-label" x="438" y="128">readiness poll</text>
+            <text class="rc-edge-label" x="212" y="330">journal append</text>
+            <text class="rc-edge-label" x="436" y="236">200 ms heartbeat</text>
+            <text class="rc-edge-label" x="476" y="42">stall pulse</text>
+          </svg>
+          <div id="rc-arch-state" class="rc-arch-state" aria-live="polite"></div>
+        </div>
+        <p class="tiny rc-foot">Priority values are requested SCHED_FIFO values; the UI shows whether QNX actually granted them.</p>
+      </section>
+
+      <aside class="rc-live-rail">
+        <section class="panel rc-proof-panel">
+          <div class="panel-head"><div><p class="rc-kicker">Verified recovery</p><h2>Recovery proof</h2><p class="tiny">Measured stages, never inferred from a restart alone.</p></div><span id="rc-proof-badge" class="rc-proof-badge">no restart yet</span></div>
+          <div id="rc-proof" class="rc-proof"></div>
+          <div id="rc-recovery" class="rc-recovery"></div>
+        </section>
+        <section class="panel rc-timeline-panel">
+          <div class="panel-head"><div><h2>Recovery timeline</h2><p class="tiny">Events recorded by the supervisor process itself.</p></div><span id="rc-timeline-count" class="rc-count"></span></div>
+          <ol id="rc-timeline" class="rc-timeline"></ol>
+        </section>
+      </aside>
+    </div>
+
+    <div class="rc-support">
+      <section class="panel rc-health-panel">
+        <div class="panel-head"><div><h2>Service health</h2><p class="tiny" id="rc-health-note"></p></div></div>
+        <div id="rc-cards" class="rc-cards"></div>
+      </section>
+      <section class="panel rc-fault-panel">
+        <div class="panel-head"><div><h2>Fault demonstration</h2><p class="tiny">Authorized, rate-limited, predefined services only. Requires supervisor <code>-F</code> and the demo token.</p></div></div>
+        <div class="rc-token-row">
+          <label for="rc-token">Demo fault token</label>
+          <input id="rc-token" type="password" autocomplete="off" spellcheck="false" placeholder="LIFELINE_FAULT_TOKEN">
+          <button id="rc-token-save" class="btn tiny ghost">Use token</button>
+        </div>
+        <p id="rc-fault-note" class="tiny"></p>
+        <div id="rc-fault-grid" class="rc-fault-grid"></div>
+        <div id="rc-fault-log" class="rc-fault-log" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <div id="rc-metrics" class="rc-metrics" aria-label="Measured resilience metrics"></div>
+    <div id="rc-perf" class="rc-perf"></div>
+  </section>
+  <section id="view-audit" class="view" data-view="audit" hidden aria-labelledby="audit-title">
+    <div class="view-head">
+      <div><p class="eyebrow">Audit &amp; history</p><h1 id="audit-title">The record, and the road that led here</h1><p class="view-sub">Switch the timeline to crisis history to replay the city at an earlier time. The ledger verifies every recorded action.</p></div>
+      <div class="view-actions"><button id="audit-live" class="btn ghost">Back to live</button></div>
+    </div>
+    <div id="rc-cross-audit" class="rc-cross" hidden></div>
+    <div id="audit-map-slot" class="map-slot map-slot--audit"></div>
+    <div class="audit-layout">
+      <section id="audit-timeline-slot" class="panel audit-timeline"></section>
+      <section id="audit-ledger" class="panel audit-ledger"></section>
+    </div>
+  </section>
+</main>
+
+<div id="caption" class="caption" hidden></div>
+<div id="pop" class="pop" hidden></div>
+<div id="netmodal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Decision intelligence network"><div class="modalbox"><div class="mh"><b>Decision intelligence network</b><button class="btn" id="netclose">✕ Close</button></div><div id="netbody" style="overflow:auto"></div></div></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/city.js"></script><script src="/app.js"></script><script src="/map.js"></script><script src="/focus.js"></script><script src="/net.js"></script><script src="/qnx.js"></script><script src="/resilience.js"></script>
+</body>
+</html>

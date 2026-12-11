@@ -1,0 +1,20 @@
+/* QNX real-time dock: an additive overlay. It does not touch the seven views. */
+#qdock{position:fixed;right:14px;bottom:14px;z-index:60;font:12px/1.4 var(--font);color:var(--ice)}
+#qdock button{font:inherit;color:inherit;cursor:pointer}
+#qdock .qtab{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;border:1px solid #2a4662;background:#0e1e30ee;backdrop-filter:blur(6px)}
+#qdock .qtab .dot{width:8px;height:8px;border-radius:50%;background:#6b7f95}
+#qdock.ok .qtab{border-color:#277a6b}#qdock.ok .dot{background:var(--teal);box-shadow:0 0 8px var(--teal)}
+#qdock.warn .qtab{border-color:#8a5a18}#qdock.warn .dot{background:var(--amber)}
+#qdock.bad .qtab{border-color:#8f3444}#qdock.bad .dot{background:var(--red)}
+#qdock .qpanel{position:absolute;right:0;bottom:44px;width:min(420px,calc(100vw - 28px));max-height:70vh;overflow:auto;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0b1a2bf2;box-shadow:0 12px 40px #0009}
+#qdock h3{margin:0 0 6px;font-size:13px}
+#qdock table{width:100%;border-collapse:collapse;margin:4px 0 8px}
+#qdock td,#qdock th{text-align:left;padding:2px 6px 2px 0;font-size:11.5px;border-bottom:1px solid var(--line-soft)}
+#qdock th{color:var(--mute);font-weight:500}
+#qdock .mute{color:var(--mute)}
+#qdock .note{padding:6px 8px;border-radius:8px;background:#102338;border:1px solid #2d5f97;margin:6px 0;font-size:11.5px}
+#qdock .note.bad{background:#2b1620;border-color:#8f3444}
+#qdock .note.ok{background:#0c2b2a;border-color:#277a6b}
+#qdock .qlink{margin:6px 0;padding:5px 10px;border-radius:8px;border:1px solid var(--teal);background:#0c2b2a;color:var(--teal)}\n#qdock .faults{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+#qdock .faults button{padding:4px 9px;border-radius:7px;border:1px solid #8f3444;background:#2b1620}
+@media (max-width:640px){#qdock{right:8px;bottom:8px}}

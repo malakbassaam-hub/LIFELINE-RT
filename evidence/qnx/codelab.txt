@@ -1,0 +1,16 @@
+== uname ==
+QNX lifeline 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+== step1: message passing ==
+reply #1: echo: hello QNX
+reply #2: echo: hello QNX
+== step2: pulse timer ==
+2000 ticks at 1 kHz: mean jitter 13494212.4 us, worst 26923102.5 us
+== step3: priority inheritance ==
+default (inherits)           10/10 replies, worst 1168 us
+== step4: bounded IPC ==
+MsgSend gave up after 102.4 ms (asked for 100)
+== step5: resource manager ==
+read1=1
+read2=2
+after_write=101
+== codelab complete ==

@@ -1,0 +1,3 @@
+governor   up    rtt=506.3 us
+bus        up    rtt=270.9 us
+supervisor up    rtt=243.6 us

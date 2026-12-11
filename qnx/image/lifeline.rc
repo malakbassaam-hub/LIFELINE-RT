@@ -1,0 +1,7 @@
+#!/bin/sh
+# OPTIONAL, UNTESTED boot integration: starts the LIFELINE-QNX stack at boot.
+# Where QNX 8.0 runs user start-up scripts depends on your image (see the "startup and boot customization"
+# section of the QNX 8.0 docs for your image's rc/startup mechanism). Install this file there, or call it by hand.
+LIFELINE_DIR="${LIFELINE_DIR:-/data/lifeline}"
+cd "$LIFELINE_DIR" || exit 1
+exec "$LIFELINE_DIR/bin/ll_supervisor" -b "$LIFELINE_DIR/bin" -a "$LIFELINE_DIR/app" -H 0.0.0.0 -p 8000

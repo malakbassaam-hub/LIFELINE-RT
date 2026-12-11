@@ -1,0 +1,18 @@
+{
+  "tool":"ll_selftest","proto":1,
+  "platform":"QNX","genuine_qnx":true,
+  "uname":{"sysname":"QNX","release":"8.0.0","version":"2026/10/30-09:10:05EDT","machine":"x86pc"},
+  "nto_version_macro":800,"cpus":2,"rt_priorities_granted":true,
+  "clock_resolution_ns":1000000,
+  "timer_pulse_jitter":[
+    {"case":"idle_rt_priority_50","thread_priority":50,"hog_priority":0,"hogs":0,"ticks":429,"jitter_us":{"p50":2001.0,"p99":2001.0,"max":573911.3}},
+    {"case":"loaded_rt_priority_50_vs_hogs_20","thread_priority":50,"hog_priority":20,"hogs":2,"ticks":438,"jitter_us":{"p50":2001.0,"p99":2001.0,"max":563671.4}},
+    {"case":"loaded_low_priority_10_vs_hogs_20","thread_priority":10,"hog_priority":20,"hogs":2,"ticks":417,"jitter_us":{"p50":2001.0,"p99":2001.0,"max":584171.2}}
+  ],
+  "priority_inheritance":[
+    {"case":"inherit_default_channel","messages":30,"completed":30,"timeouts_100ms":0,"round_trip_us":{"p50":10.0,"p99":20.0,"max":189.9}}
+  ],
+  "bounded_ipc":{
+    "requested_ms":50,"measured_ms":52.20,"errno_is_ETIMEDOUT":true,"returned":-1
+  }
+}

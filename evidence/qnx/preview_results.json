@@ -1,0 +1,56 @@
+{
+ "checks": [
+  {
+   "check": "live QNX app loaded",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "Resilience Center connected to QNX",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "fault control armed with token",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "hang-engine fault sent",
+   "result": "PASS",
+   "info": "SIGSTOP -> governor watchdog"
+  },
+  {
+   "check": "watchdog event visible",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "automatic restart visible",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "ledger replay verified in UI",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "no unexpected console or page errors during preview",
+   "result": "PASS",
+   "info": ""
+  }
+ ],
+ "errors": [
+  "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+  "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+  "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+  "Failed to load resource: net::ERR_INVALID_HTTP_RESPONSE",
+  "Failed to load resource: net::ERR_INVALID_HTTP_RESPONSE",
+  "Failed to load resource: net::ERR_INVALID_HTTP_RESPONSE",
+  "Failed to load resource: net::ERR_INVALID_HTTP_RESPONSE"
+ ],
+ "expected_transient_errors": 7,
+ "video": "C:\\Users\\user\\LIFELINE-QNX\\clips\\PREVIEW\\raw\\page@bed165cff42a740721aa185658b13c5d.webm",
+ "seconds": 20.4
+}

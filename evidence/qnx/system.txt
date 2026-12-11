@@ -1,0 +1,6 @@
+uname: QNX lifeline 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+date: Thu Dec 10 07:02:46 UTC 2026
+CPU:X86_64 Release:8.0.0  FreeMem:211MB/383MB BootTime:Dec 09 14:00:43 UTC 2026
+Processes: 27, Threads: 132
+Processor1: 686 AMD 686 F6M6S3 2603MHz FPU 
+Processor2: 686 AMD 686 F6M6S3 2603MHz FPU 

@@ -1,0 +1,99 @@
+{
+ "checks": [
+  {
+   "check": "app loads from QNX target",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "eight navigation views",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "view overview visible",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "view map visible",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "view intel visible",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "view network visible",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "view plans visible",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "view agents visible",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "view resilience visible",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "view audit visible",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "Resilience banner reports a connected QNX layer",
+   "result": "PASS",
+   "info": "QNX\n\nQNX real-time layer connected. Supervisor up, faults armed with token. All supervised children report up."
+  },
+  {
+   "check": "all supervised services report up",
+   "result": "PASS",
+   "info": "QNX\n\nQNX real-time layer connected. Supervisor up, faults armed with token. All supervised children report up."
+  },
+  {
+   "check": "cross-view resilience banner reaches the map",
+   "result": "PASS",
+   "info": "All supervised services up; no restart event this run.\nResilience Center"
+  },
+  {
+   "check": "health values are live QNX values",
+   "result": "PASS",
+   "info": "Values are read from the running QNX services."
+  },
+  {
+   "check": "five service health cards",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "measured metrics rendered",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "fault grid is present but locked without token",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "docker labels the runtime QNX 8.0",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "check": "no console or page errors",
+   "result": "PASS",
+   "info": ""
+  }
+ ]
+}

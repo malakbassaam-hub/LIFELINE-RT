@@ -1,0 +1,15 @@
+PASS stack starts (supervisor -> bus, governor, engine)
+PASS engine bridge enabled
+PASS fault endpoint rejects a wrong token without touching the engine (HTTP 403)
+PASS governor tracked stage deadlines ({"name": "step", "count": 4, "misses": 1, "inflight_overruns": 1, "last_us": 209339.6, "avg_us": 358854.0, "max_us": 753)
+PASS bus journaled every action
+PASS heartbeat reaching governor
+PASS engine restarted by supervisor (3305 ms to answer HTTP again)
+PASS journal replayed on restart ({"entries": 4, "ms": 1707.8})
+PASS replayed ledger head == pre-crash head
+PASS recovered state continues deterministically
+PASS bus crash: engine kept answering and journal resynced
+PASS after bus crash, a second engine crash still recovers exactly (head=43a446da want=43a446da replay=True pid=26615837 old=26607645)
+PASS hung engine detected by heartbeat watchdog and replaced (3.8 s)
+PASS supervisor attributes the kill to the watchdog
+ALL PASS

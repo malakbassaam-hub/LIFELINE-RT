@@ -1,0 +1,26 @@
+LIFELINE-QNX silent preview
+===========================
+
+Artifact: clips/PREVIEW/LIFELINE_QNX_fault_recovery_preview.mp4
+SHA256: 57723CF6041DD7ECEAF38B74DF2551B107A115EF01EDAA6BA4C89640F2838F02
+Codec: H.264
+Resolution: 1920x1080
+Frame rate: 30/1
+Duration: 20.066016 s
+Audio: none (silent preview)
+
+Recorded from the live QNX 8.0 QEMU TCG target via the host tunnel
+http://127.0.0.1:8000/?session=qnx-demo.
+
+Workflow shown:
+- Resilience Center connected to the live QNX layer.
+- Armed engine_hang fault; governor watchdog detected the stall.
+- Supervisor automatically restarted the engine.
+- Journal replay verified with an identical ledger head.
+- Timeline screenshot confirms recovery and no red request-failure banner.
+
+Source checks: clips/PREVIEW/preview_results.json
+Screenshots: clips/PREVIEW/preview_timeline.png, preview_recovery.png
+
+Status: technical preview complete; owner visual approval pending.
+No final clip production or publication before approval.

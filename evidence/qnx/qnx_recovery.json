@@ -1,0 +1,20 @@
+{
+  "tool":"ll_selftest","proto":1,
+  "platform":"QNX","genuine_qnx":true,
+  "uname":{"sysname":"QNX","release":"8.0.0","version":"2026/10/30-09:10:05EDT","machine":"x86pc"},
+  "nto_version_macro":800,"cpus":2,"rt_priorities_granted":true,
+  "clock_resolution_ns":1000000,
+  "timer_pulse_jitter":[
+    {"case":"idle_rt_priority_50","thread_priority":50,"hog_priority":0,"hogs":0,"ticks":451,"jitter_us":{"p50":2001.0,"p99":2001.0,"max":550731.0}}
+  ],
+  "priority_inheritance":[
+    {"case":"inherit_default_channel","messages":30,"completed":30,"timeouts_100ms":0,"round_trip_us":{"p50":10.0,"p99":18.0,"max":146.7}}
+  ],
+  "bounded_ipc":{
+    "requested_ms":50,"measured_ms":51.99,"errno_is_ETIMEDOUT":true,"returned":-1
+  },
+  "recovery":[
+    {"service":"bus","kills":3,"recovered":3,"avg_ms":88.0,"max_ms":118.1},
+    {"service":"governor","kills":3,"recovered":3,"avg_ms":74.1,"max_ms":114.9}
+  ]
+}

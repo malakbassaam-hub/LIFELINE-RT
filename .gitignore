@@ -1,0 +1,20 @@
+build/
+__pycache__/
+*.pyc
+evidence/qnx/*.log
+.env
+
+# session secrets and large artifacts
+.gemini_api_key
+lifeline_preview_token*
+*.key
+*.pem
+clips/RAW/
+clips/raw/
+dist/
+*.vmdk
+*.ifs
+*.qcfs
+*.img
+*.iso
+*.vdi

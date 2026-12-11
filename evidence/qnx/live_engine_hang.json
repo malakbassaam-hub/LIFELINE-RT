@@ -1,0 +1,247 @@
+﻿{
+    "fault_response":  {
+
+                       },
+    "pre_head":  "93de24cce05dcfdb3cee752bfbb0a0814055da0a0b621e428ea9c7af30ad492e",
+    "pre_pid":  24993813,
+    "post_head":  "93de24cce05dcfdb3cee752bfbb0a0814055da0a0b621e428ea9c7af30ad492e",
+    "post_pid":  24997909,
+    "replay":  {
+                   "entries":  2,
+                   "sessions":  1,
+                   "verified":  true,
+                   "mismatches":  [
+
+                                  ],
+                   "ms":  689.4,
+                   "at":  1796885953.03836
+               },
+    "recoveries":  [
+                       {
+                           "service":  "engine",
+                           "restarts":  5,
+                           "state":  "up",
+                           "verified":  true,
+                           "last_recovery_ms":  46.0,
+                           "max_recovery_ms":  1100.5
+                       }
+                   ],
+    "timeline":  [
+                     {
+                         "seq":  5,
+                         "age_ms":  44790692.7,
+                         "kind":  "process_restarted",
+                         "service":  "engine",
+                         "detail":  "pid 22151189, restart #1",
+                         "ms":  0.0,
+                         "at":  1796841163.372
+                     },
+                     {
+                         "seq":  6,
+                         "age_ms":  44790048.6,
+                         "kind":  "recovery_completed",
+                         "service":  "engine",
+                         "detail":  "process ready after 900.1 ms",
+                         "ms":  900.1,
+                         "at":  1796841164.016
+                     },
+                     {
+                         "seq":  7,
+                         "age_ms":  33103208.0,
+                         "kind":  "watchdog_triggered",
+                         "service":  "engine",
+                         "detail":  "governor watchdog expired; SIGKILL ordered",
+                         "ms":  0.0,
+                         "at":  1796852850.857
+                     },
+                     {
+                         "seq":  8,
+                         "age_ms":  33103047.2,
+                         "kind":  "fault_detected",
+                         "service":  "engine",
+                         "detail":  "process exit detected by reaper",
+                         "ms":  0.0,
+                         "at":  1796852851.018
+                     },
+                     {
+                         "seq":  9,
+                         "age_ms":  33103047.2,
+                         "kind":  "restart_scheduled",
+                         "service":  "engine",
+                         "detail":  "backoff 20 ms",
+                         "ms":  0.0,
+                         "at":  1796852851.018
+                     },
+                     {
+                         "seq":  10,
+                         "age_ms":  33102957.7,
+                         "kind":  "process_restarted",
+                         "service":  "engine",
+                         "detail":  "pid 24305685, restart #2",
+                         "ms":  0.0,
+                         "at":  1796852851.107
+                     },
+                     {
+                         "seq":  11,
+                         "age_ms":  33102810.9,
+                         "kind":  "recovery_completed",
+                         "service":  "engine",
+                         "detail":  "process ready after 102.5 ms",
+                         "ms":  102.5,
+                         "at":  1796852851.254
+                     },
+                     {
+                         "seq":  12,
+                         "age_ms":  348173.4,
+                         "kind":  "watchdog_triggered",
+                         "service":  "engine",
+                         "detail":  "governor watchdog expired; SIGKILL ordered",
+                         "ms":  0.0,
+                         "at":  1796885605.891
+                     },
+                     {
+                         "seq":  13,
+                         "age_ms":  346965.1,
+                         "kind":  "fault_detected",
+                         "service":  "engine",
+                         "detail":  "process exit detected by reaper",
+                         "ms":  0.0,
+                         "at":  1796885607.1
+                     },
+                     {
+                         "seq":  14,
+                         "age_ms":  346965.0,
+                         "kind":  "restart_scheduled",
+                         "service":  "engine",
+                         "detail":  "backoff 20 ms",
+                         "ms":  0.0,
+                         "at":  1796885607.1
+                     },
+                     {
+                         "seq":  15,
+                         "age_ms":  346019.9,
+                         "kind":  "process_restarted",
+                         "service":  "engine",
+                         "detail":  "pid 24412181, restart #3",
+                         "ms":  0.0,
+                         "at":  1796885608.045
+                     },
+                     {
+                         "seq":  16,
+                         "age_ms":  345708.3,
+                         "kind":  "recovery_completed",
+                         "service":  "engine",
+                         "detail":  "process ready after 1100.5 ms",
+                         "ms":  1100.5,
+                         "at":  1796885608.357
+                     },
+                     {
+                         "seq":  17,
+                         "age_ms":  100840.5,
+                         "kind":  "fault_injected",
+                         "service":  "engine",
+                         "detail":  "SIGSTOP sent by authenticated demo control",
+                         "ms":  0.0,
+                         "at":  1796885853.224
+                     },
+                     {
+                         "seq":  18,
+                         "age_ms":  99441.8,
+                         "kind":  "watchdog_triggered",
+                         "service":  "engine",
+                         "detail":  "governor watchdog expired; SIGKILL ordered",
+                         "ms":  0.0,
+                         "at":  1796885854.623
+                     },
+                     {
+                         "seq":  19,
+                         "age_ms":  99428.3,
+                         "kind":  "fault_detected",
+                         "service":  "engine",
+                         "detail":  "process exit detected by reaper",
+                         "ms":  0.0,
+                         "at":  1796885854.637
+                     },
+                     {
+                         "seq":  20,
+                         "age_ms":  99428.3,
+                         "kind":  "restart_scheduled",
+                         "service":  "engine",
+                         "detail":  "backoff 20 ms",
+                         "ms":  0.0,
+                         "at":  1796885854.637
+                     },
+                     {
+                         "seq":  21,
+                         "age_ms":  99397.5,
+                         "kind":  "process_restarted",
+                         "service":  "engine",
+                         "detail":  "pid 24993813, restart #4",
+                         "ms":  0.0,
+                         "at":  1796885854.667
+                     },
+                     {
+                         "seq":  22,
+                         "age_ms":  99387.8,
+                         "kind":  "recovery_completed",
+                         "service":  "engine",
+                         "detail":  "process ready after 37.7 ms",
+                         "ms":  37.7,
+                         "at":  1796885854.677
+                     },
+                     {
+                         "seq":  23,
+                         "age_ms":  5821.6,
+                         "kind":  "fault_injected",
+                         "service":  "engine",
+                         "detail":  "SIGSTOP sent by authenticated demo control",
+                         "ms":  0.0,
+                         "at":  1796885948.243
+                     },
+                     {
+                         "seq":  24,
+                         "age_ms":  4478.1,
+                         "kind":  "watchdog_triggered",
+                         "service":  "engine",
+                         "detail":  "governor watchdog expired; SIGKILL ordered",
+                         "ms":  0.0,
+                         "at":  1796885949.587
+                     },
+                     {
+                         "seq":  25,
+                         "age_ms":  4467.7,
+                         "kind":  "fault_detected",
+                         "service":  "engine",
+                         "detail":  "process exit detected by reaper",
+                         "ms":  0.0,
+                         "at":  1796885949.597
+                     },
+                     {
+                         "seq":  26,
+                         "age_ms":  4467.7,
+                         "kind":  "restart_scheduled",
+                         "service":  "engine",
+                         "detail":  "backoff 20 ms",
+                         "ms":  0.0,
+                         "at":  1796885949.597
+                     },
+                     {
+                         "seq":  27,
+                         "age_ms":  4426.3,
+                         "kind":  "process_restarted",
+                         "service":  "engine",
+                         "detail":  "pid 24997909, restart #5",
+                         "ms":  0.0,
+                         "at":  1796885949.639
+                     },
+                     {
+                         "seq":  28,
+                         "age_ms":  4418.6,
+                         "kind":  "recovery_completed",
+                         "service":  "engine",
+                         "detail":  "process ready after 46.0 ms",
+                         "ms":  46.0,
+                         "at":  1796885949.646
+                     }
+                 ]
+}

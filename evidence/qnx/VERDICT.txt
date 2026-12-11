@@ -1,0 +1,19 @@
+PASS     target system identity captured  [uname: QNX lifeline 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64]
+PASS     ran on genuine QNX (uname + __QNXNTO__ + non-mock build)  [8.0.0]
+PASS     SCHED_FIFO priorities granted  [if WARN: run as root or grant PROCMGR_AID_SCHEDULE; timing numbers are not meaningful otherwise]
+WARN     RT thread keeps its 1 kHz timer under CPU saturation  [ticks=438 p99=2001.0 us max=563671.4 us]
+INFO     same timer at priority below the hogs  [ticks=417 p99=2001.0 us]
+PASS     priority inheritance: priority-45 client is served promptly by a priority-10 server under CPU saturation  [p50=10.0 us p99=20.0 us timeouts=0]
+PASS     TimerTimeout bounds a MsgSend to a non-replying server  [requested 50 ms, measured 52.2 ms]
+PASS     recovery timing ran on QNX  [QNX]
+PASS     supervisor recovers killed bus  [3/3 avg=88.0 ms max=118.1 ms]
+PASS     supervisor recovers killed governor  [3/3 avg=74.1 ms max=114.9 ms]
+PASS     engine crash -> journal replay -> identical ledger head (full stack on QNX)  [14/14 checks; engine back in 3305 ms; watchdog 3.76 s]
+PASS     e2e includes: stack starts (supervisor -> bus, governor, engine)
+PASS     e2e includes: replayed ledger head == pre-crash head
+PASS     e2e includes: hung engine detected by heartbeat watchdog and replaced
+PASS     /dev/lifeline resource manager present  [total 0 | n-w--w--w-  1 root root 0 2026-12-10 07:03 ingest | nr--r--r--  1 root root 0 2026-12-10 07:03 journal | nr--r]
+PASS     echo text > /dev/lifeline/ingest reached the engine
+PASS     /dev/lifeline/status reports every supervised service up  [bus=up, governor=up, rm=up, engine=up]
+
+VERDICT: QNX VERIFIED (WARN/NOT RUN items are listed above; fix or disclose them)

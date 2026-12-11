@@ -1,0 +1,125 @@
+{
+  "checks": [
+    {
+      "name": "stack starts (supervisor -> bus, governor, engine)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "engine bridge enabled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault endpoint rejects a wrong token without touching the engine",
+      "pass": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "name": "governor tracked stage deadlines",
+      "pass": true,
+      "detail": "{\"name\": \"step\", \"count\": 4, \"misses\": 1, \"inflight_overruns\": 1, \"last_us\": 209339.6, \"avg_us\": 358854.0, \"max_us\": 753"
+    },
+    {
+      "name": "bus journaled every action",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "heartbeat reaching governor",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "engine restarted by supervisor",
+      "pass": true,
+      "detail": "3305 ms to answer HTTP again"
+    },
+    {
+      "name": "journal replayed on restart",
+      "pass": true,
+      "detail": "{\"entries\": 4, \"ms\": 1707.8}"
+    },
+    {
+      "name": "replayed ledger head == pre-crash head",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "recovered state continues deterministically",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bus crash: engine kept answering and journal resynced",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "after bus crash, a second engine crash still recovers exactly",
+      "pass": true,
+      "detail": "head=43a446da want=43a446da replay=True pid=26615837 old=26607645"
+    },
+    {
+      "name": "hung engine detected by heartbeat watchdog and replaced",
+      "pass": true,
+      "detail": "3.8 s"
+    },
+    {
+      "name": "supervisor attributes the kill to the watchdog",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "platform": "QNX",
+  "genuine_qnx": true,
+  "engine_recovery_http_ms": 3305,
+  "stall_recovery_s": 3.76,
+  "final_status": {
+    "service": "supervisor",
+    "platform": "QNX",
+    "pid": 26599450,
+    "priority": 10,
+    "rt_priority_applied": true,
+    "uptime_s": 21.1,
+    "faults_enabled": true,
+    "fault_token_required": true,
+    "health_fails": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "bus",
+        "pid": 26611739,
+        "state": "up",
+        "restarts": 1,
+        "stall_kills": 0,
+        "last_recovery_ms": 31.6,
+        "max_recovery_ms": 31.6,
+        "avg_recovery_ms": 31.6
+      },
+      {
+        "name": "governor",
+        "pid": 26603548,
+        "state": "up",
+        "restarts": 0,
+        "stall_kills": 0,
+        "last_recovery_ms": 0.0,
+        "max_recovery_ms": 0.0,
+        "avg_recovery_ms": 0.0
+      },
+      {
+        "name": "engine",
+        "pid": 26619933,
+        "state": "up",
+        "restarts": 3,
+        "stall_kills": 1,
+        "last_recovery_ms": 3675.7,
+        "max_recovery_ms": 3940.8,
+        "avg_recovery_ms": 3633.0
+      }
+    ]
+  },
+  "all_pass": true
+}

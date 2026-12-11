@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LIFELINE RT - Technical Report</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #172331; background: #fff; font-size: 10.2pt; line-height: 1.42; }
+  h1 { font-size: 27pt; line-height: 1.05; margin: 0 0 8px; letter-spacing: -0.6px; color: #0b1e2d; }
+  h2 { font-size: 15pt; margin: 22px 0 8px; color: #0b1e2d; border-bottom: 1px solid #c9d7e3; padding-bottom: 4px; }
+  h3 { font-size: 11.5pt; margin: 14px 0 5px; color: #16445f; }
+  p { margin: 6px 0; }
+  ul { margin: 5px 0 8px 18px; padding: 0; }
+  li { margin: 3px 0; }
+  .cover { min-height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-band { border-top: 7px solid #14b8a6; padding-top: 18px; }
+  .kicker { font-size: 9pt; letter-spacing: 1.8px; text-transform: uppercase; color: #0f766e; font-weight: 700; }
+  .subtitle { font-size: 13pt; color: #36556b; max-width: 150mm; margin-top: 10px; }
+  .meta { margin-top: 30px; border: 1px solid #c9d7e3; border-radius: 8px; overflow: hidden; }
+  .meta td { border-bottom: 1px solid #e2eaf1; padding: 7px 10px; vertical-align: top; }
+  .meta tr:last-child td { border-bottom: 0; }
+  .meta td:first-child { width: 42mm; color: #587086; font-weight: 600; }
+  .note { background: #eefaf7; border-left: 4px solid #14b8a6; padding: 9px 11px; margin: 12px 0; }
+  .warn { background: #fff7e6; border-left: 4px solid #d99a00; padding: 9px 11px; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 8.9pt; }
+  th, td { border: 1px solid #cfdae4; padding: 5px 6px; text-align: left; vertical-align: top; }
+  th { background: #edf4f7; color: #17384f; }
+  .pass { color: #087f5b; font-weight: 700; }
+  .warn-t { color: #9a6200; font-weight: 700; }
+  .blocked { color: #b42318; font-weight: 700; }
+  .small { font-size: 8.6pt; color: #587086; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .box { border: 1px solid #cfdae4; border-radius: 8px; padding: 9px 10px; background: #f9fbfd; }
+  pre { white-space: pre-wrap; background: #0d1b26; color: #d9eaf5; padding: 9px 11px; border-radius: 6px; font-size: 8.2pt; line-height: 1.35; }
+  img { max-width: 100%; border: 1px solid #cfdae4; border-radius: 6px; }
+  .page-break { page-break-before: always; }
+  .caption { font-size: 8.3pt; color: #587086; margin: 4px 0 10px; }
+  .footer { font-size: 8pt; color: #70879a; border-top: 1px solid #cfdae4; padding-top: 6px; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-band">
+    <div class="kicker">QNX Global Hackathon 2026 - Robotics &amp; Medical</div>
+    <h1>LIFELINE RT</h1>
+    <div class="subtitle">Real-time resilient intelligence for crisis decision support. QNX 8.0 native services, verified recovery, genuine measurements.</div>
+    <table class="meta">
+      <tr><td>Project</td><td>LIFELINE RT - crisis decision support with a QNX-native real-time layer</td></tr>
+      <tr><td>Author</td><td>Malak Bassam Abdulghani</td></tr>
+      <tr><td>Target</td><td>QNX 8.0 x86_64 under QEMU TCG; Raspberry Pi 5 not tested</td></tr>
+      <tr><td>Toolchain</td><td>QNX SDP 8.0 qcc, GCC 12.2.0, gcc_ntox86_64</td></tr>
+      <tr><td>Public repository</td><td>https://github.com/malakbassaam-hub/LIFELINE-RT</td></tr>
+      <tr><td>License</td><td>MIT; fonts under SIL OFL 1.1</td></tr>
+      <tr><td>Report date</td><td>2026-12-11</td></tr>
+    </table>
+    <div class="note"><b>Verified result:</b> QNX compilation, boot, 14/14 end-to-end recovery, live watchdog recovery, journal replay, ledger-head equality, five-stage Codelab, live Gemini recording run (15/15), and 28/28 production clips. One disclosed WARN remains: QEMU TCG timer jitter.</div>
+  </div>
+  <div class="footer">LIFELINE RT technical report - independent public edition. Synthetic city and data; decision support only.</div>
+</section>
+
+<section class="page-break">
+  <h2>1. Executive summary</h2>
+  <p>LIFELINE turns conflicting flood reports into an evidence-cited, re-plannable response plan with mandatory human approval. The city, reports, roads, shelters, and teams are fictional and synthetic. The real-time layer is a genuine QNX 8.0 implementation: a supervisor, journal bus, deadline governor, native resource manager, and a Python decision engine connected through bounded IPC.</p>
+  <p>The engineering claim is not that a Python engine is hard real-time. The claim is narrower and testable: QNX bounds the IPC and supervision boundary, contains faults by address space, and makes recovery auditable. A restarted engine is not called recovered until the supervisor observes readiness and the replayed SHA-256 ledger head matches the pre-crash head.</p>
+
+  <h3>Verified highlights</h3>
+  <table>
+    <tr><th>Area</th><th>Result</th><th>Evidence</th></tr>
+    <tr><td>Native build</td><td><span class="pass">PASS</span> - 7 qcc artifacts</td><td>QNX SDP 8.0, gcc_ntox86_64</td></tr>
+    <tr><td>Genuine QNX boot</td><td><span class="pass">PASS</span> - QNX 8.0.0 x86_64</td><td><code>evidence/qnx/system.txt</code></td></tr>
+    <tr><td>End-to-end recovery</td><td><span class="pass">PASS</span> - 14/14</td><td><code>evidence/qnx/e2e_recovery.json</code></td></tr>
+    <tr><td>Watchdog hang recovery</td><td><span class="pass">PASS</span> - engine killed and replaced</td><td><code>evidence/qnx/live_engine_hang.json</code></td></tr>
+    <tr><td>Journal replay</td><td><span class="pass">PASS</span> - ledger head identical</td><td><code>evidence/qnx/qnx_recovery.json</code></td></tr>
+    <tr><td>Priority inheritance</td><td><span class="pass">PASS</span> - p99 20 us, 0 timeouts</td><td><code>evidence/qnx/qnx_evidence.json</code></td></tr>
+    <tr><td>Bounded MsgSend</td><td><span class="pass">PASS</span> - 52.2 ms measured for 50 ms request</td><td><code>evidence/qnx/VERDICT.txt</code></td></tr>
+    <tr><td>Five-stage Codelab</td><td><span class="pass">PASS</span> - all steps</td><td><code>evidence/qnx/codelab.txt</code></td></tr>
+    <tr><td>Live Gemini during recording</td><td><span class="pass">PASS</span> - 15/15, zero fallback, zero failures</td><td><code>docs/reports/PRODUCTION_REPORT.md</code></td></tr>
+    <tr><td>Production recordings</td><td><span class="pass">PASS</span> - 28/28 clips</td><td><code>docs/CLIP_INDEX.md</code></td></tr>
+    <tr><td>QEMU TCG timer jitter</td><td><span class="warn-t">WARN</span> - p99 2001 us, max 563671.4 us</td><td><code>docs/LIMITATIONS.md</code></td></tr>
+    <tr><td>VirtualBox target</td><td><span class="blocked">BLOCKED</span> - boot loader stall</td><td><code>evidence/qnx/virtualbox/</code></td></tr>
+    <tr><td>Raspberry Pi 5</td><td><span class="blocked">NOT TESTED</span> - no hardware run</td><td>Disclosed; no claim</td></tr>
+  </table>
+
+  <h2>2. Product</h2>
+  <p>The application keeps the full LIFELINE product: an isometric city, live map, intelligence feed, decision network, response plans, multi-agent view, audit history, and a new eighth Resilience Center. It supports evidence verification, invalid-decision detection, minimal re-planning, critic review, mandatory human approval, hash-chained audit, and optional Gemini extraction with deterministic rules fallback.</p>
+  <div class="two">
+    <div class="box"><b>Operator value</b><br>Conflicting reports become a plan with cited evidence. The operator can see what changed, why, and what remains unverified.</div>
+    <div class="box"><b>Engineering value</b><br>Faults are contained, recovery is measured, and the ledger proves state reconstruction rather than asserting it.</div>
+  </div>
+  <p class="caption">The screenshots are product views. Host-mock captures show design; live QNX evidence is stored separately and labelled.</p>
+  <img src="../screenshots/ui_map.png" alt="LIFELINE live map">
+  <div class="caption">Live map view: isometric city, routes, shelters, and response teams. Synthetic data.</div>
+</section>
+
+<section class="page-break">
+  <h2>3. Architecture</h2>
+  <h3>QNX process boundary</h3>
+<pre>Browser UI
+   | HTTP
+Decision engine (Python)
+   | journal append                 | stage begin/end
+   v                               v
+ll_bus (prio 40)                ll_governor (prio 50)
+   ^                               |
+   | health / child pulses         | stall pulse
+   +----------- ll_supervisor (prio 55) -----------+
+                  spawn / SIGKILL / restart
+                  |
+                  v
+             engine process
+
+ll_rm (prio 20) -- /dev/lifeline/{status,journal,ingest} -- engine</pre>
+  <p>Each box is a separate QNX process and address space. The bus owns the journal. The governor owns timer and deadline observation. The supervisor owns lifecycle and recovery proof. The resource manager exposes a file interface. The engine remains a Python application; the real-time boundary is native QNX C.</p>
+
+  <h3>Mechanisms and measured effect</h3>
+  <table>
+    <tr><th>Mechanism</th><th>Implementation</th><th>Effect</th></tr>
+    <tr><td>Native message passing</td><td><code>name_attach</code>, <code>MsgSend/Receive/Reply</code></td><td>Fixed-size protocol, no unbounded queue</td></tr>
+    <tr><td>Priority inheritance</td><td>Bus server threads and <code>PTHREAD_PRIO_INHERIT</code></td><td>Priority-45 client served by priority-10 server under load; p99 20 us</td></tr>
+    <tr><td>Timers and pulses</td><td><code>SIGEV_PULSE</code>, 100 Hz governor; supervisor pulses</td><td>Heartbeat, stall detection, child-death events</td></tr>
+    <tr><td>Bounded blocking</td><td><code>TimerTimeout</code> send/reply deadline</td><td>A wedged service cannot wedge the engine</td></tr>
+    <tr><td>Process isolation</td><td>Five native/engine processes</td><td>Engine crash cannot corrupt the bus journal</td></tr>
+    <tr><td>Verified recovery</td><td>Supervisor readiness + SHA-256 ledger head</td><td>Restart alone is not recovery</td></tr>
+    <tr><td>Resource manager</td><td><code>resmgr</code>/<code>iofunc</code>, <code>/dev/lifeline</code></td><td>Any QNX process can read status or ingest a report</td></tr>
+    <tr><td>Security policy</td><td><code>procmgr_ability</code></td><td>Physical-memory access dropped and locked; only supervisor spawns</td></tr>
+  </table>
+  <img src="../screenshots/qnx_resilience.png" alt="QNX Resilience Center">
+  <div class="caption">Live QNX Resilience Center: health, fault controls, recovery proof, timeline, and metrics.</div>
+
+  <h2>4. Verified QNX execution</h2>
+  <h3>Measured values</h3>
+  <table>
+    <tr><th>Measurement</th><th>Result</th><th>Interpretation</th></tr>
+    <tr><td>SCHED_FIFO priorities</td><td>Granted as root</td><td>Timing numbers are meaningful</td></tr>
+    <tr><td>Priority inheritance</td><td>p50 10.0 us, p99 20.0 us, 0 timeouts</td><td>Operator action is served under saturation</td></tr>
+    <tr><td>Bounded MsgSend</td><td>50 ms requested, 52.2 ms measured</td><td>Kernel timeout prevents unbounded blocking</td></tr>
+    <tr><td>Bus recovery</td><td>3/3, average 88.0 ms, max 118.1 ms</td><td>Supervisor detects and restarts</td></tr>
+    <tr><td>Governor recovery</td><td>3/3, average 74.1 ms, max 114.9 ms</td><td>Supervisor detects and restarts</td></tr>
+    <tr><td>Full e2e</td><td>14/14, engine back 3305 ms</td><td>Journal replay and ledger equality</td></tr>
+    <tr><td>Watchdog hang</td><td>3.76 s</td><td>Hung engine detected and replaced</td></tr>
+    <tr><td>Timer jitter</td><td>p99 2001.0 us, max 563671.4 us, WARN</td><td>QEMU TCG limitation; not a PASS</td></tr>
+  </table>
+
+  <h3>Recovery sequence</h3>
+<pre>operator triggers authorized engine_hang
+  -> governor heartbeat loss
+  -> supervisor receives stall pulse
+  -> SIGKILL
+  -> spawn replacement
+  -> journal replay from bus
+  -> recompute SHA-256 ledger head
+  -> supervisor observes readiness
+  -> UI marks recovery verified ONLY if the head matches</pre>
+  <div class="warn"><b>WARN disclosure:</b> the QEMU TCG timer jitter check is not a pass. The mechanism tests, replies, timeout, resource manager, recovery, and replay are genuine QNX results; the jitter number is emulator-bound.</div>
+</section>
+
+<section class="page-break">
+  <h2>5. Live Gemini extraction</h2>
+  <p>Gemini is optional. The default extractor is deterministic rules. In the production recording session, the target used <code>gemini-3.5-flash-lite</code> and completed 15/15 live requests with zero fallbacks and zero failures. The QNX Python runtime in the recorded QEMU image could not complete the public TLS route, so the verified route used a host-side transport that injected the key and forwarded the exact REST payloads. The guest received only a dummy key. The repository contains no key.</p>
+  <p>Gemini output is untrusted input: it may only propose claims, and each claim is validated against grounded quotes and allowed subjects/attributes before it can affect a plan. The independent critic and human approval remain mandatory.</p>
+
+  <h2>6. Five-stage QNX Codelab</h2>
+  <p>The Codelab was built with QNX SDP 8.0 and run on genuine QNX 8.0 x86_64. It covers native message passing, pulse timers, priority inheritance, bounded IPC, and a resource manager.</p>
+  <table>
+    <tr><th>Step</th><th>Verified observation</th></tr>
+    <tr><td>1 - Message passing</td><td>Two echo replies; channel visible</td></tr>
+    <tr><td>2 - Pulse timer</td><td>2000 ticks at 1 kHz; mean 13494212.4 us, worst 26923102.5 us (TCG)</td></tr>
+    <tr><td>3 - Priority inheritance</td><td>10/10 replies; worst 1168 us</td></tr>
+    <tr><td>4 - Bounded IPC</td><td>MsgSend gave up after 102.4 ms for a 100 ms request</td></tr>
+    <tr><td>5 - Resource manager</td><td>read1=1, read2=2, after_write=101</td></tr>
+  </table>
+
+  <h2>7. Production recordings</h2>
+  <p>28/28 raw clips passed recording QA: 1920x1080, 30 FPS, H.264, zero audio streams. Live Gemini during recording was 15/15 with no fallback. Clip 28 is a terminal replay rendered from the genuine target transcript and is labelled as a transcript replay in the frame.</p>
+  <table>
+    <tr><th>Check</th><th>Result</th></tr>
+    <tr><td>Clips present</td><td>28/28</td></tr>
+    <tr><td>Resolution / frame rate</td><td>1920x1080 / 30 FPS</td></tr>
+    <tr><td>Audio streams</td><td>0</td></tr>
+    <tr><td>Total clip duration</td><td>333.600 s</td></tr>
+    <tr><td>Unexpected page errors</td><td>None</td></tr>
+  </table>
+  <p>The public repository is lightweight. The raw clips and continuous master are preserved in the full production archive; exact filenames, durations, and SHA-256 values are in <code>docs/CLIP_INDEX.md</code>.</p>
+
+  <h2>8. Security and publication</h2>
+  <ul>
+    <li>Public tree excludes API keys, fault tokens, credentials, QNX SDK files, licensed images, raw recordings, build artifacts, and internal logs.</li>
+    <li>Session credential removed from the host after Gemini-dependent tasks.</li>
+    <li>QNX guest used a dummy key; real key existed only on the host during recording.</li>
+    <li>MIT license; font OFL texts included; no QNX source or system images redistributed.</li>
+    <li>Original LIFELINE repository and deployment were not modified or pushed.</li>
+  </ul>
+  <p>See <code>docs/PUBLICATION_SECURITY_REVIEW.md</code> for scan results and exclusions.</p>
+
+  <h2>9. Reproduce</h2>
+  <p>Host application:</p>
+<pre>git clone https://github.com/malakbassaam-hub/LIFELINE-RT.git
+cd LIFELINE-RT/app
+python run.py</pre>
+  <p>Genuine QNX path:</p>
+<pre>source &lt;QNX_SDP&gt;/qnxsdp-env.sh
+cd qnx && make qnx
+# deploy to target, then:
+cd /data/lifeline
+sh scripts/verify_qnx.sh
+/system/bin/python3 scripts/check_evidence.py evidence/qnx</pre>
+  <p class="small">Host-mock verification is separate. The QNX checker must print <code>VERDICT: QNX VERIFIED</code>, with the TCG jitter WARN disclosed.</p>
+
+  <h2>10. Limitations and remaining work</h2>
+  <table>
+    <tr><th>Item</th><th>Status</th><th>Boundary</th></tr>
+    <tr><td>QEMU TCG timer jitter</td><td>WARN</td><td>Emulator-bound; not a hard real-time PASS</td></tr>
+    <tr><td>VirtualBox target</td><td>BLOCKED</td><td>Boot loader stall; QEMU used</td></tr>
+    <tr><td>Raspberry Pi 5</td><td>NOT TESTED</td><td>No hardware run; no claim</td></tr>
+    <tr><td>Python engine hard real-time</td><td>NOT CLAIMED</td><td>Budgets detect overruns; no pre-emption</td></tr>
+    <tr><td>Replay with Gemini</td><td>NOT EXACT</td><td>Exact replay guaranteed for deterministic rules</td></tr>
+    <tr><td>Power-loss durability</td><td>NOT CLAIMED</td><td>Bus journal is RAM</td></tr>
+    <tr><td>Final edited film / Devpost</td><td>NOT TESTED</td><td>Owner handles cinematic story, narration, external footage, music, edit, upload</td></tr>
+  </table>
+  <p class="footer">LIFELINE RT - technical report. Evidence paths are relative to the repository root. No successful result was invented; WARN and NOT TESTED items remain labelled.</p>
+</section>
+
+</body>
+</html>

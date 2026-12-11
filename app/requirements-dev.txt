@@ -1,0 +1,2 @@
+# Only for the optional browser UI test (tests/ui_check.py). Unit tests use stdlib unittest.
+playwright>=1.40

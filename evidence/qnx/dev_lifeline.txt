@@ -1,0 +1,4 @@
+total 0
+n-w--w--w-  1 root root 0 2026-12-10 07:03 ingest
+nr--r--r--  1 root root 0 2026-12-10 07:03 journal
+nr--r--r--  1 root root 0 2026-12-10 07:02 status

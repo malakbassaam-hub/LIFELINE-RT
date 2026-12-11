@@ -1,0 +1,18 @@
+{
+  "tool":"ll_selftest","proto":1,
+  "platform":"HOST-MOCK","genuine_qnx":false,
+  "uname":{"sysname":"MSYS_NT-10.0-26200","release":"3.6.10-c770e1b9.x86_64","version":"2026-09-26 06:38 UTC","machine":"x86_64"},
+  "nto_version_macro":0,"cpus":12,"rt_priorities_granted":false,
+  "clock_resolution_ns":100,
+  "warning":"NOT RUNNING ON QNX: numbers below are from the host test double and prove nothing about QNX",
+  "timer_pulse_jitter":[
+    {"case":"idle_rt_priority_50","thread_priority":50,"hog_priority":0,"hogs":0,"ticks":65,"jitter_us":{"p50":2001.0,"p99":2001.0,"max":941632.9}}
+  ],
+  "priority_inheritance":[
+    {"case":"inherit_default_channel","messages":30,"completed":30,"timeouts_100ms":0,"round_trip_us":{"p50":14.0,"p99":45.0,"max":51.7}},
+    {"case":"fixed_priority_channel","messages":30,"completed":30,"timeouts_100ms":0,"round_trip_us":{"p50":15.0,"p99":22.0,"max":43.5}}
+  ],
+  "bounded_ipc":{
+    "requested_ms":50,"measured_ms":60.77,"errno_is_ETIMEDOUT":true,"returned":-1
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "checks": [
+    {
+      "name": "stack starts (supervisor -> bus, governor, engine)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "engine bridge enabled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault endpoint rejects a wrong token without touching the engine",
+      "pass": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "name": "governor tracked stage deadlines",
+      "pass": true,
+      "detail": "{\"name\": \"step\", \"count\": 4, \"misses\": 0, \"inflight_overruns\": 0, \"last_us\": 40732.5, \"avg_us\": 62892.0, \"max_us\": 11337"
+    },
+    {
+      "name": "bus journaled every action",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "heartbeat reaching governor",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "engine restarted by supervisor",
+      "pass": true,
+      "detail": "1045 ms to answer HTTP again"
+    },
+    {
+      "name": "journal replayed on restart",
+      "pass": true,
+      "detail": "{\"entries\": 4, \"ms\": 218.9}"
+    },
+    {
+      "name": "replayed ledger head == pre-crash head",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "recovered state continues deterministically",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bus crash: engine kept answering and journal resynced",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "after bus crash, a second engine crash still recovers exactly",
+      "pass": true,
+      "detail": "head=43a446da want=43a446da replay=True pid=7026 old=7024"
+    },
+    {
+      "name": "hung engine detected by heartbeat watchdog and replaced",
+      "pass": true,
+      "detail": "2.5 s"
+    },
+    {
+      "name": "supervisor attributes the kill to the watchdog",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "platform": "HOST-MOCK",
+  "genuine_qnx": false,
+  "engine_recovery_http_ms": 1045,
+  "stall_recovery_s": 2.52,
+  "final_status": {
+    "service": "supervisor",
+    "platform": "HOST-MOCK",
+    "pid": 7020,
+    "priority": 16,
+    "rt_priority_applied": false,
+    "uptime_s": 11.2,
+    "faults_enabled": true,
+    "fault_token_required": true,
+    "health_fails": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "bus",
+        "pid": 7025,
+        "state": "up",
+        "restarts": 1,
+        "stall_kills": 0,
+        "last_recovery_ms": 2179.9,
+        "max_recovery_ms": 2179.9,
+        "avg_recovery_ms": 2179.9
+      },
+      {
+        "name": "governor",
+        "pid": 7022,
+        "state": "up",
+        "restarts": 0,
+        "stall_kills": 0,
+        "last_recovery_ms": 0.0,
+        "max_recovery_ms": 0.0,
+        "avg_recovery_ms": 0.0
+      },
+      {
+        "name": "engine",
+        "pid": 7027,
+        "state": "up",
+        "restarts": 3,
+        "stall_kills": 1,
+        "last_recovery_ms": 132.7,
+        "max_recovery_ms": 132.7,
+        "avg_recovery_ms": 105.9
+      }
+    ]
+  },
+  "all_pass": true
+}
