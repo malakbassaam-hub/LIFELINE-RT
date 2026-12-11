@@ -1,4 +1,4 @@
-﻿"""Minimal loopback transport for Gemini REST from the QNX guest.
+"""Minimal loopback transport for Gemini REST from the QNX guest.
 
 The QNX Python runtime cannot complete the public TLS route in this QEMU image.
 This proxy forwards the exact request/response bytes to the official endpoint and

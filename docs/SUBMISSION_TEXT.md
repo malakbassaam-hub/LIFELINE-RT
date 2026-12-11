@@ -1,4 +1,4 @@
-﻿# Devpost submission text (fill the bracketed items after verification)
+# Devpost submission text (fill the bracketed items after verification)
 
 **Category:** Robotics & Medical (real-time applications where timing, safety, or reliability is critical)
 **QNX version / target / toolchain:** QNX 8.0 / QEMU TCG x86_64 / QNX SDP 8.0 `qcc -Vgcc_ntox86_64`

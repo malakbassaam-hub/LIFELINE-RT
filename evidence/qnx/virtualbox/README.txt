@@ -1,4 +1,4 @@
-﻿VirtualBox lifeline VM evidence, 2026-12-10.
+VirtualBox lifeline VM evidence, 2026-12-10.
 The VM booted from disk and stopped at:
   QNX v1.2d Boot Loader: qnx_sdp.ifs ...
 It stayed there for hours; SSH to 192.168.56.100:22 was refused.

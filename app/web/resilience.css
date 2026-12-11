@@ -1,4 +1,4 @@
-﻿/* Resilience Center: measured recovery state only. No decorative "verified" lamps. */
+/* Resilience Center: measured recovery state only. No decorative "verified" lamps. */
 .rc-cross{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:9px 12px;border:1px solid #1B3045;border-radius:10px;background:#0d1c2c;color:#F3F7FF;font-size:12.5px}
 .rc-cross .rc-cross-dot{width:8px;height:8px;border-radius:50%;background:#60A5FA;box-shadow:0 0 0 3px rgba(96,165,250,.14)}
 .rc-cross.is-ok{border-color:rgba(67,229,202,.45)}.rc-cross.is-ok .rc-cross-dot{background:#43E5CA}

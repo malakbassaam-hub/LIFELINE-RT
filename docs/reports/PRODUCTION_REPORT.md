@@ -1,4 +1,4 @@
-﻿# LIFELINE RT Production Report
+# LIFELINE RT Production Report
 
 Date: 2026-12-11
 

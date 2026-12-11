@@ -1,4 +1,4 @@
-﻿# QNX 8.0 setup and verification
+# QNX 8.0 setup and verification
 
 Verified target: **QNX 8.0 x86_64** on **QEMU TCG multiboot**.  
 Toolchain: **QNX SDP 8.0 `qcc`**, GCC 12.2.0, `gcc_ntox86_64`.

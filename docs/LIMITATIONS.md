@@ -1,4 +1,4 @@
-﻿# Limitations and verification boundaries
+# Limitations and verification boundaries
 
 **Genuine QNX verification is complete on QEMU TCG.** QNX SDP 8.0 `qcc` compiled all seven native artifacts, QNX 8.0 booted, the full stack ran, and evidence was collected on the target. `scripts/check_evidence.py evidence/qnx` prints `VERDICT: QNX VERIFIED`.
 

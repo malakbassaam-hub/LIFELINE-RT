@@ -1,4 +1,4 @@
-﻿# LIFELINE RT Raw Clip Index
+# LIFELINE RT Raw Clip Index
 
 All 28 clips are silent, 1920x1080, 30 FPS, H.264, with no audio streams. Source of truth: `clips/raw/final_clip_record.json`. Recording session: `final20261211123432`. The public repository is lightweight and does not include the raw clips; they are preserved in the full production archive.
 
