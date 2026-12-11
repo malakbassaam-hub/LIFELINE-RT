@@ -2,6 +2,18 @@
 
 Date: 2026-12-11
 
+## Public Release
+
+- Public repository: `https://github.com/malakbassaam-hub/LIFELINE-RT`
+- Initial public commit: `ffa77f1` (`LIFELINE RT: verified QNX recovery and decision-support release`)
+- Manifest-normalization commit: `d9b8c81`
+- Clean-clone verification at `d9b8c81`:
+  - `MANIFEST.sha256`: `0` bad entries
+  - Python unit tests: `58/58`
+  - Host-mock e2e: `14/14`
+  - QNX SDP 8.0 build: `7/7` expected artifacts
+  - QNX evidence: `VERDICT: QNX VERIFIED`, with the disclosed TCG jitter WARN
+
 ## Ready
 
 - 28/28 raw clips recorded and verified: `clips/raw/final_clip_record.json`.
